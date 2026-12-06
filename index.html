@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dante D'Abramo</title>
+<meta name="description" content="Dante D'Abramo designs and builds iPhone apps from start to finish, and builds Arduino robots and circuit boards at the bench.">
+<meta name="theme-color" content="#EEF0F2">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#apps">Skip to the apps</a>
+<div class="curtain" aria-hidden="true"><b><span>Dante</span><span>D'Abramo</span><i></i></b></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="st" viewBox="0 0 66 12"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M24.5 4.6a9.2 9.2 0 0 1 13 0l-1.5 1.5a7.100 7.100 0 0 0-10 0zM27.200 7.300a5.400 5.400 0 0 1 7.600 0l-1.500 1.500a3.300 3.300 0 0 0-4.600 0zM31 9.300l1.700 1.700-1.700 1-1.700-1z"/><rect x="43.500" y=".8" width="19" height="10.400" rx="3.200" fill="none" stroke="currentColor" opacity=".4"/><rect x="45" y="2.300" width="16" height="7.400" rx="1.900"/><rect x="63.500" y="4" width="1.500" height="4" rx=".7" opacity=".5"/></symbol>
+  <symbol id="rv" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111"/><path d="M329.6 717.8h120.6V582.7h54l64.6 135.1h125.6l-79.2-161.2c42-25 65.8-66.4 65.8-120.1 0-92.5-64.6-150.8-167.9-150.8H329.6zm120.6-228.5V383.7h54c36.2 0 59.1 21.2 59.1 52.800s-22.900 52.800-59.100 52.800z" fill="#fff"/><circle cx="768" cy="706.6" r="61.4" fill="#E2F24A"/></symbol>
+</svg>
+
+<!-- the 3D layer -->
+<canvas class="gl" id="gl" aria-hidden="true"></canvas>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+<div class="pshadow" id="pshadow"></div>
+<div class="phit" id="phit"></div>
+<div class="pscreen" id="scr">
+  <div class="wall"></div>
+  <div class="isl"></div>
+  <div class="sb" aria-hidden="true"><span class="clk">9:41</span><svg><use href="#st"/></svg></div>
+
+  <div class="home" id="home">
+    <button class="w snz" data-app="snoozly" aria-label="Open Snoozly">
+      <small>Snoozly · last night</small><b>94</b><span>Excellent night</span>
+      <img src="assets/snoozly/creature.svg" alt="" draggable="false">
+    </button>
+    <div class="two">
+      <button class="w sqc" data-app="stationqc" aria-label="Open StationQC">
+        <small>Cheapest</small><i><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i><b>149.9<sup>¢</sup></b><span>Esso · Regular</span>
+      </button>
+      <button class="w rev" data-app="revisit" aria-label="Open Revisit">
+        <small>Revisit · today</small><b>3 things</b><span>for you today</span>
+      </button>
+    </div>
+    <div class="grid4">
+      <button class="ai" data-app="snoozly"><span class="ic"><img src="assets/snoozly/icon.svg" alt="" draggable="false"></span>Snoozly</button>
+      <button class="ai" data-app="stationqc"><span class="ic"><img src="assets/stationqc/icon.png" alt="" draggable="false"></span>StationQC</button>
+      <button class="ai" data-app="revisit"><span class="ic"><svg><use href="#rv"/></svg></span>Revisit</button>
+      <button class="ai" data-go="#bench"><span class="ic util cu"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>Bench</button>
+    </div>
+    <div class="dock">
+      <button class="ic util" data-go="#contact" aria-label="Contact me"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></button>
+      <button class="ic util" data-go="#work" aria-label="See the work behind an app"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></button>
+      <button class="ic util" data-go="#apps" aria-label="See the apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
+      <button class="ic util" data-go="#how" aria-label="How I work"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="app" data-screen="snoozly">
+    <img src="assets/snoozly/morning.jpg" alt="Snoozly: a Sleep Score of 94" draggable="false">
+    <img src="assets/snoozly/locked.jpg" alt="Snoozly: Bedtime Lock countdown" draggable="false">
+    <img src="assets/snoozly/day.jpg" alt="Snoozly: bedtime in six hours" draggable="false">
+    <img src="assets/snoozly/crystals.jpg" alt="Snoozly: collected crystals" draggable="false">
+    <img src="assets/snoozly/winddown.jpg" alt="Snoozly: wind-down checklist" draggable="false">
+    <div class="nav2"><button data-d="-1" aria-label="Previous screen"></button><button data-d="1" aria-label="Next screen"></button></div>
+    <a class="more" href="#snoozly">About Snoozly ↓</a><button class="hb" aria-label="Back to home screen"></button>
+  </div>
+  <div class="app" data-screen="stationqc">
+    <img src="assets/stationqc/en-map.webp" alt="StationQC: Montréal covered in price pins" draggable="false">
+    <img src="assets/stationqc/en-station.webp" alt="StationQC: a station compared with its area" draggable="false">
+    <img src="assets/stationqc/en-trip.webp" alt="StationQC: trip planner with fuel cost" draggable="false">
+    <img src="assets/stationqc/en-list.webp" alt="StationQC: cheapest stations nearby" draggable="false">
+    <div class="nav2"><button data-d="-1" aria-label="Previous screen"></button><button data-d="1" aria-label="Next screen"></button></div>
+    <a class="more" href="#stationqc">About StationQC ↓</a><button class="hb" aria-label="Back to home screen"></button>
+  </div>
+  <div class="app" data-screen="revisit" style="background:#F2F2EF">
+    <img src="assets/revisit/p01-iphone-today.png" alt="Revisit: three things for you today" draggable="false">
+    <img src="assets/revisit/30-library.png" alt="Revisit: library sorted by intent" draggable="false">
+    <img src="assets/revisit/32-detail.png" alt="Revisit: a saved item" draggable="false">
+    <div class="nav2"><button data-d="-1" aria-label="Previous screen"></button><button data-d="1" aria-label="Next screen"></button></div>
+    <a class="more" href="#revisit">About Revisit ↓</a><button class="hb" aria-label="Back to home screen"></button>
+  </div>
+
+  <div class="lock" id="lock" role="button" tabindex="0" aria-label="Unlock the phone">
+    <div class="wall"></div>
+    <span class="d" id="ld">Sunday, December 6</span>
+    <span class="t clk">9:41</span>
+    <span class="who">Dante's iPhone · 3 apps inside</span>
+    <div class="lb">
+      <i><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6h-4zM10 9v9a2 2 0 0 0 4 0V9"/></svg></i>
+      <span class="up">Swipe up to open</span>
+      <i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i>
+    </div>
+  </div>
+  <div class="glare"></div>
+</div>
+<button class="fl a" data-app="stationqc" aria-label="Open StationQC"><div><img src="assets/stationqc/icon.png" alt="" draggable="false"><p><b>Price drop at Esso</b><span>Regular is now 149.9¢</span></p></div></button>
+<button class="fl b" data-app="snoozly" aria-label="Open Snoozly"><div><img src="assets/snoozly/icon.svg" alt="" draggable="false"><p><b>Rain · 45 min</b><span>Bedtime Lock is on</span></p><span class="bars" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></span></div></button>
+<button class="fl c" data-app="revisit" aria-label="Open Revisit"><div><svg class="i"><use href="#rv"/></svg><p><b>3 things for you today</b><span><mark>Saved 3 weeks ago</mark></span></p></div></button>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Dante D'Abramo</a>
+    <a class="l" href="#apps">Apps</a>
+    <a class="l" href="#work">The work</a>
+    <a class="l" href="#bench">Bench</a>
+    <a class="cta" href="#contact">Say hello</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <p class="eyebrow mono"><b></b>Dante D'Abramo · iOS developer and maker</p>
+    <h1>I make iPhone apps, <span class="dim">start to finish.</span></h1>
+    <p class="lede">I design them, write the Swift, build the widgets and the CarPlay screens, translate them, and make the websites they live on. Away from Xcode I'm at the bench with a soldering iron, building Arduino robots and circuit boards.</p>
+    <div class="acts">
+      <a class="btn" href="#apps"><i><svg viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg></i>See the apps</a>
+      <a class="tlink" href="#bench">Visit the bench</a>
+    </div>
+    <div class="facts">
+      <div><b data-count="87335">87,335</b><span class="mono">lines of Swift</span></div>
+      <div><b>3</b><span class="mono">apps, 15 targets</span></div>
+      <div><b>7</b><span class="mono">languages</span></div>
+    </div>
+  </div>
+
+  <div class="slot" id="slot1"><span class="hint mono" aria-hidden="true">Drag to spin · tap an app</span></div>
+  <canvas id="dots" aria-hidden="true"></canvas>
+</header>
+
+<div class="mq mono" aria-hidden="true"><div class="mq-t" id="mq"><span>SwiftUI</span><span>SwiftData</span><span>WidgetKit</span><span>ActivityKit</span><span>AlarmKit</span><span>FamilyControls</span><span>HealthKit</span><span>CarPlay</span><span>MapKit</span><span>WeatherKit</span><span>App Intents</span><span>Foundation Models</span><span>CloudKit</span><span>StoreKit</span><span>Arduino</span><span>KiCad</span></div></div>
+
+<main>
+<section class="state" id="state" aria-label="About the work">
+  <div class="state-pin">
+    <blockquote class="quote">
+      <span class="qm" aria-hidden="true">“</span>
+      <p id="stp">An app looks small on a screen. Behind it are months of sketches, screens rebuilt until they feel right, bugs chased past midnight, seven translations, and a hundred small decisions nobody notices unless they are wrong.</p>
+      <footer><i aria-hidden="true"></i>Dante D'Abramo</footer>
+    </blockquote>
+    <div class="slot" id="slot2"></div>
+  </div>
+</section>
+
+<section class="sec" id="apps">
+  <h2>Three apps. <em>Every screen mine.</em></h2>
+  <p>Each one is built on Apple's own frameworks with no third-party SDKs, no accounts and no tracking.</p>
+</section>
+
+<div class="stack">
+<article class="room snz-r" id="snoozly">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="room-in">
+    <div class="top"><img src="assets/snoozly/icon.svg" alt=""><strong>Snoozly</strong><span class="pill mono">iPhone · sleep</span></div>
+    <div>
+      <h3>Put the phone down. <span>Actually fall asleep.</span></h3>
+      <p class="say">A sleep routine app. It winds you down, rests the apps that keep you up until morning, wakes you with an alarm that rings on silent, and gives you a Sleep Score over breakfast.</p>
+      <ul class="built">
+        <li><b>Bedtime Lock</b><span>Screen Time shields across four extensions: <code>FamilyControls</code>, <code>DeviceActivity</code>, <code>ManagedSettings</code>.</span></li>
+        <li><b>Play to unlock</b><span>Eight mini-games stand between you and your phone, from a Stroop colour test to quick maths.</span></li>
+        <li><b>Sleep Score</b><span>0 to 100 from Apple Health sleep data and a morning check-in, with <span class="gold">crystals</span> to collect.</span></li>
+        <li><b>Alarm and sounds</b><span><code>AlarmKit</code> wake alarm, ten sleep sounds with a mixer, three Live Activities, five widgets.</span></li>
+      </ul>
+      <div class="nums">
+        <div><b data-count="57446">57,446</b><span class="mono">lines of Swift</span></div>
+        <div><b>8</b><span class="mono">targets</span></div>
+        <div><b data-count="1566">1,566</b><span class="mono">strings × 7 languages</span></div>
+      </div>
+      <a class="go" href="https://www.snoozly.tech" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i>snoozly.tech</a>
+    </div>
+    <div class="vis fan">
+      <div class="phone"><div class="fr"><div class="scr"><div class="isl"></div><img src="assets/snoozly/locked.jpg" alt="Bedtime Lock countdown" loading="lazy"></div></div></div>
+      <div class="phone"><div class="fr"><div class="scr"><div class="isl"></div><img src="assets/snoozly/morning.jpg" alt="Sleep Score of 94" loading="lazy"></div></div></div>
+      <div class="phone"><div class="fr"><div class="scr"><div class="isl"></div><img src="assets/snoozly/crystals.jpg" alt="Collected crystals" loading="lazy"></div></div></div>
+    </div>
+  </div>
+</article>
+
+<article class="room sqc-r" id="stationqc">
+  <div class="room-in">
+    <div class="top"><img src="assets/stationqc/icon.png" alt=""><strong>StationQC</strong><span class="pill mono">iPhone · CarPlay</span></div>
+    <div class="vis fan">
+      <img class="stk a" src="assets/stationqc/saved-money.webp" alt="" loading="lazy">
+      <img class="stk b" src="assets/stationqc/road-trip.webp" alt="" loading="lazy">
+      <div class="phone"><div class="fr"><div class="scr"><div class="isl"></div><img src="assets/stationqc/en-station.webp" alt="Station detail compared with the area average" loading="lazy"></div></div></div>
+      <div class="phone"><div class="fr"><div class="scr"><div class="isl"></div><img src="assets/stationqc/en-map.webp" alt="Map of Montréal with price pins" loading="lazy"></div></div></div>
+      <div class="phone"><div class="fr"><div class="scr"><div class="isl"></div><img src="assets/stationqc/en-trip.webp" alt="Trip planner with estimated fuel cost" loading="lazy"></div></div></div>
+    </div>
+    <div>
+      <h3>The right stop. <span>The right price.</span></h3>
+      <p class="say">Every gas station in Québec on one map, each coloured against the stations around it, so a good price is obvious before you pull in.</p>
+      <div class="price" aria-hidden="true"><i style="background:#00a568">149.9¢ cheapest</i><i style="background:#1e6fd0">153.9¢ average</i><i style="background:#e53935">167.9¢ high</i></div>
+      <ul class="built">
+        <li><b>Price map</b><span><code>MapKit</code> with live prices from Gas Québec across 12 brands and three fuel grades.</span></li>
+        <li><b>Trip planner</b><span>Finds the cheap stops along your route and tells you what the drive will cost.</span></li>
+        <li><b>Scout Mode</b><span>Background location and time-sensitive alerts when cheap gas is nearby or a watched price drops.</span></li>
+        <li><b>Everywhere else</b><span><code>CarPlay</code>, widgets, Siri, Control Center, <code>WeatherKit</code>, and 16 iMessage stickers.</span></li>
+      </ul>
+      <div class="nums">
+        <div><b data-count="22874">22,874</b><span class="mono">lines of Swift</span></div>
+        <div><b>4</b><span class="mono">targets</span></div>
+        <div><b>EN + FR</b><span class="mono">fully bilingual</span></div>
+      </div>
+      <a class="go" href="https://stationqc.tech" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i>stationqc.tech</a>
+    </div>
+  </div>
+</article>
+
+<article class="room rev-r" id="revisit">
+  <div class="room-in">
+    <div class="top"><svg aria-hidden="true"><use href="#rv"/></svg><strong>Revisit</strong><span class="pill mono">In development</span></div>
+    <div>
+      <h3>Save anything. It comes back <span>when it matters.</span></h3>
+      <p class="say">Links, screenshots and ideas usually get saved and forgotten. Revisit sorts them on its own and hands a few back each morning, on iPhone, iPad and Mac.</p>
+      <div class="intents" aria-label="The five kinds of save"><i style="background:#D4EBFF;color:#164C7E">Read</i><i style="background:#D4F0DC;color:#035A31">Try</i><i style="background:#FFE0D2;color:#753515">Buy</i><i style="background:#F6EDB7;color:#574A00">Idea</i><i style="background:#E4E4E4;color:#4A4A4A">Reference</i></div>
+      <ul class="built">
+        <li><b>Resurfacing</b><span>Each kind of save has its own schedule. Reads return after 2, 7 and 21 days; ideas after 7, 30, 90 and 180.</span></li>
+        <li><b>On-device sorting</b><span>Apple's <code>FoundationModels</code> classifies every save on the device, with a <code>NaturalLanguage</code> fallback.</span></li>
+        <li><b>Import</b><span>Pulls in recent screenshots, browser bookmarks and CSV exports from other apps.</span></li>
+        <li><b>Relay</b><span>A Cloudflare Worker sits in front of the AI features, so no key ships in the app and nothing is stored.</span></li>
+      </ul>
+      <div class="nums">
+        <div><b data-count="7015">7,015</b><span class="mono">lines so far</span></div>
+        <div><b>3</b><span class="mono">platforms, one codebase</span></div>
+      </div>
+    </div>
+    <div class="vis duo">
+      <img class="mac" src="assets/revisit/p03-mac-today-dark.png" alt="Revisit running as a native Mac app in dark mode" loading="lazy">
+      <img class="ph" src="assets/revisit/p01-iphone-today.png" alt="Revisit Today screen on iPhone" loading="lazy">
+    </div>
+  </div>
+</article>
+
+</div>
+
+<section class="led" id="work">
+  <div class="stick">
+    <h2>The part <em>you don't see.</em></h2>
+    <p>Writing the code is maybe half of it. This is everything one app, Snoozly, has needed so far, counted from the project itself.</p>
+    <div class="who mono"><img src="assets/snoozly/icon.svg" alt="">Snoozly · since October 2026</div>
+  </div>
+  <div class="rows">
+    <div class="row"><b data-count="218">218</b><div><h4>Swift files, written and rewritten</h4><p>57,446 lines today. A full redesign in November threw a lot of the first version away.</p></div></div>
+    <div class="row"><b>8</b><div><h4>Separate programs in one app</h4><p>The app, its widgets, and four Screen Time extensions that each run in their own sandbox and have to agree with each other.</p></div></div>
+    <div class="row"><b data-count="1566">1,566</b><div><h4>Strings, in seven languages</h4><p>English, French, German, Spanish, Italian, Japanese and Simplified Chinese, checked so nothing gets cut off at large text sizes.</p></div></div>
+    <div class="row"><b>70</b><div><h4>App Store screenshots</h4><p>Ten for every language, each staged with demo data and laid out by hand.</p></div></div>
+    <div class="row"><b>35</b><div><h4>Web pages</h4><p>The site, support, privacy, terms and invite pages, generated in all seven languages by a build script I wrote.</p></div></div>
+    <div class="row"><b data-count="5719">5,719</b><div><h4>Lines of tests</h4><p>Because a sleep app that fails at 3 AM, or a lock that will not open, is worse than no app.</p></div></div>
+    <div class="row"><b>12</b><div><h4>Bugs fixed in one round</h4><p>One round of fixes for version 1.8 closed twelve, including a freeze at launch. It was the fourth round.</p></div></div>
+  </div>
+</section>
+
+<article class="bench" id="bench">
+  <div class="bench-pin">
+    <div class="bench-in">
+      <div class="b-copy">
+        <div class="top"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></i><strong>The bench</strong></div>
+        <h3>Hours at the bench. <span>One joint at a time.</span></h3>
+        <p class="say">Arduino robots, sensor rigs, boards that talk to my phone. I have built a pile of them, and every one took longer than it looks. Keep scrolling to put one of my boards together.</p>
+        <ol class="steps" id="steps">
+          <li class="on"><b>Breadboard</b><span>Prove the idea with jumper wires before anything is permanent.</span></li>
+          <li><b>Schematic</b><span>Draw every connection and check it twice.</span></li>
+          <li><b>Layout</b><span>Route the copper by hand until no two tracks cross.</span></li>
+          <li><b>Solder</b><span>Every joint by hand. The slowest step, and the one that decides if it works.</span></li>
+          <li><b>Firmware</b><span>Arduino code to read the sensors and drive the outputs.</span></li>
+          <li><b>App</b><span>A SwiftUI app so the board talks to my phone.</span></li>
+        </ol>
+        <div class="bar" aria-hidden="true"><i id="bbar"></i></div>
+      </div>
+      <div class="b-vis">
+        <div class="bslot" id="slot3">
+          <div class="board" id="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="38.85 22.35 62.3 62.3" class="pcb" role="img" aria-label="Planty IoT PCB, a round two-layer circuit board">
+<circle class="brd" cx="70" cy="53.5" r="29.65"/>
+<path class="trk tb" d="M61.67 75.79L59.85 73.97M60.17 74.29L60.17 64.61M59.85 57.31L61 56.16M63.17 50.71L61 48.54M61.67 75.79L63.17 74.29M61.67 75.79L65 72.46M65 44.92L61 40.92M63.17 74.29L63.17 50.71M60.17 64.61L61 63.78M61.67 75.79L60.17 74.29M59.85 73.97L59.85 57.31M65 72.46L65 44.92M77.42 45.04L70 52.46M81.5 45.04L77.42 45.04M81.5 54L71 54M71 54L70 55M81.5 63.04L76 57.54M76 57.54L70 57.54"/>
+<path class="trk tf" d="M71.29 75.79L81.5 65.58M80.92 56.54L81.5 56.54M61.67 75.79L80.3 57.16M80.3 48.78L81.5 47.58M61.67 75.79L80.92 56.54M61.67 75.79L71.29 75.79M80.3 57.16L80.3 48.78M61.67 72.29L62.87 71.09M61.67 72.29L61.67 72.37M59.85 47.15L61 46M62.87 63.11L61 61.24M62.87 71.09L62.87 63.11M59.85 39.53L61 38.38M59.85 70.47L59.85 47.15M59.85 54.77L61 53.62M61.67 72.37L61.5 72.54M61.67 72.29L59.85 70.47M59.85 70.47L59.85 54.77M59.85 70.47L59.85 39.53M61 50.99L70 41.99M61 51.08L61 50.99M70 41.99L70 41.08M61 58.7L70 49.7M70 49.7L70 43.62M61 43.46L65.92 38.54M65.92 38.54L70 38.54M69.84 35.84L70 36M61 35.84L69.84 35.84"/>
+<g class="live"><path pathLength="1" d="M71.29 75.79L81.5 65.58"/><path pathLength="1" d="M80.92 56.54L81.5 56.54"/><path pathLength="1" d="M61.67 75.79L80.3 57.16"/><path pathLength="1" d="M80.3 48.78L81.5 47.58"/><path pathLength="1" d="M61.67 75.79L80.92 56.54"/><path pathLength="1" d="M61.67 75.79L71.29 75.79"/><path pathLength="1" d="M80.3 57.16L80.3 48.78"/><path pathLength="1" d="M61.67 75.79L59.85 73.97"/><path pathLength="1" d="M60.17 74.29L60.17 64.61"/><path pathLength="1" d="M59.85 57.31L61 56.16"/><path pathLength="1" d="M63.17 50.71L61 48.54"/><path pathLength="1" d="M61.67 75.79L63.17 74.29"/><path pathLength="1" d="M61.67 75.79L65 72.46"/><path pathLength="1" d="M65 44.92L61 40.92"/><path pathLength="1" d="M63.17 74.29L63.17 50.71"/><path pathLength="1" d="M60.17 64.61L61 63.78"/><path pathLength="1" d="M61.67 75.79L60.17 74.29"/><path pathLength="1" d="M59.85 73.97L59.85 57.31"/><path pathLength="1" d="M65 72.46L65 44.92"/><path pathLength="1" d="M77.42 45.04L70 52.46"/><path pathLength="1" d="M81.5 45.04L77.42 45.04"/><path pathLength="1" d="M81.5 54L71 54"/><path pathLength="1" d="M71 54L70 55"/><path pathLength="1" d="M81.5 63.04L76 57.54"/><path pathLength="1" d="M76 57.54L70 57.54"/><path pathLength="1" d="M61.67 72.29L62.87 71.09"/><path pathLength="1" d="M61.67 72.29L61.67 72.37"/><path pathLength="1" d="M59.85 47.15L61 46"/><path pathLength="1" d="M62.87 63.11L61 61.24"/><path pathLength="1" d="M62.87 71.09L62.87 63.11"/><path pathLength="1" d="M59.85 39.53L61 38.38"/><path pathLength="1" d="M59.85 70.47L59.85 47.15"/><path pathLength="1" d="M59.85 54.77L61 53.62"/><path pathLength="1" d="M61.67 72.37L61.5 72.54"/><path pathLength="1" d="M61.67 72.29L59.85 70.47"/><path pathLength="1" d="M59.85 70.47L59.85 54.77"/><path pathLength="1" d="M59.85 70.47L59.85 39.53"/><path pathLength="1" d="M61 50.99L70 41.99"/><path pathLength="1" d="M61 51.08L61 50.99"/><path pathLength="1" d="M70 41.99L70 41.08"/><path pathLength="1" d="M61 58.7L70 49.7"/><path pathLength="1" d="M70 49.7L70 43.62"/><path pathLength="1" d="M61 43.46L65.92 38.54"/><path pathLength="1" d="M65.92 38.54L70 38.54"/><path pathLength="1" d="M69.84 35.84L70 36"/><path pathLength="1" d="M61 35.84L69.84 35.84"/></g>
+<path class="slk" d="M59.62 34.46L61 34.46M59.62 35.84L59.62 34.46M59.62 37.11L59.62 65.16M59.62 37.11L62.38 37.11M59.62 65.16L62.38 65.16M62.38 37.11L62.38 65.16M68.62 51.08L70 51.08M68.62 52.46L68.62 51.08M68.62 53.73L68.62 58.92M68.62 53.73L71.38 53.73M68.62 58.92L71.38 58.92M71.38 53.73L71.38 58.92M58.45 70.42L66.29 70.42M58.45 77.66L58.45 70.42M64.67 77.66L64.67 70.42M65.77 77.66L65.77 70.42M66.29 70.42L66.29 75.49M66.29 76.09L66.29 77.66M66.29 77.66L58.45 77.66M68.62 34.62L70 34.62M68.62 36L68.62 34.62M68.62 37.27L68.62 45M68.62 37.27L71.38 37.27M68.62 45L71.38 45M71.38 37.27L71.38 45M79.95 48.87L83.05 48.87M79.95 57.83L83.05 57.83M79.95 66.87L83.05 66.87"/>
+<circle class="slk" cx="81.5" cy="46.31" r="2.5"/>
+<circle class="slk" cx="81.5" cy="55.27" r="2.5"/>
+<circle class="slk" cx="81.5" cy="64.31" r="2.5"/>
+<g class="pad"><rect x="60.15" y="34.99" width="1.7" height="1.7" rx="0.15"/><circle cx="61" cy="38.38" r="0.85"/><circle cx="61" cy="40.92" r="0.85"/><circle cx="61" cy="43.46" r="0.85"/><circle cx="61" cy="46" r="0.85"/><circle cx="61" cy="48.54" r="0.85"/><circle cx="61" cy="51.08" r="0.85"/><circle cx="61" cy="53.62" r="0.85"/><circle cx="61" cy="56.16" r="0.85"/><circle cx="61" cy="58.7" r="0.85"/><circle cx="61" cy="61.24" r="0.85"/><circle cx="61" cy="63.78" r="0.85"/><rect x="69.15" y="51.61" width="1.7" height="1.7" rx="0.15"/><circle cx="70" cy="55" r="0.85"/><circle cx="70" cy="57.54" r="0.85"/><rect x="60.47" y="74.59" width="2.4" height="2.4" rx="0.6"/><circle cx="61.67" cy="72.29" r="1.2"/><rect x="69.15" y="35.15" width="1.7" height="1.7" rx="0.15"/><circle cx="70" cy="38.54" r="0.85"/><circle cx="70" cy="41.08" r="0.85"/><circle cx="70" cy="43.62" r="0.85"/><rect x="80.6" y="46.68" width="1.8" height="1.8" rx="0.15"/><circle cx="81.5" cy="45.04" r="0.9"/><rect x="80.6" y="55.64" width="1.8" height="1.8" rx="0.15"/><circle cx="81.5" cy="54" r="0.9"/><rect x="80.6" y="64.68" width="1.8" height="1.8" rx="0.15"/><circle cx="81.5" cy="63.04" r="0.9"/></g>
+<g class="hole"><circle cx="61" cy="35.84" r="0.5"/><circle cx="61" cy="38.38" r="0.5"/><circle cx="61" cy="40.92" r="0.5"/><circle cx="61" cy="43.46" r="0.5"/><circle cx="61" cy="46" r="0.5"/><circle cx="61" cy="48.54" r="0.5"/><circle cx="61" cy="51.08" r="0.5"/><circle cx="61" cy="53.62" r="0.5"/><circle cx="61" cy="56.16" r="0.5"/><circle cx="61" cy="58.7" r="0.5"/><circle cx="61" cy="61.24" r="0.5"/><circle cx="61" cy="63.78" r="0.5"/><circle cx="70" cy="52.46" r="0.5"/><circle cx="70" cy="55" r="0.5"/><circle cx="70" cy="57.54" r="0.5"/><circle cx="61.67" cy="75.79" r="0.6"/><circle cx="61.67" cy="72.29" r="0.6"/><circle cx="70" cy="36" r="0.5"/><circle cx="70" cy="38.54" r="0.5"/><circle cx="70" cy="41.08" r="0.5"/><circle cx="70" cy="43.62" r="0.5"/><circle cx="81.5" cy="47.58" r="0.45"/><circle cx="81.5" cy="45.04" r="0.45"/><circle cx="81.5" cy="56.54" r="0.45"/><circle cx="81.5" cy="54" r="0.45"/><circle cx="81.5" cy="65.58" r="0.45"/><circle cx="81.5" cy="63.04" r="0.45"/></g>
+<text class="stx" x="45" y="53.5" font-size="1.25" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 45 53.5)">Planty IoT PCB V1.2.1</text>
+<text class="stx" x="48.5" y="53.5" font-size="1.25" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 48.5 53.5)">© 2026 Dante D'Abramo. All rights reserved.</text>
+</svg></div>
+        </div>
+        <p class="cap mono">One of my boards, rebuilt from its KiCad file · 59 mm · 46 tracks · 27 pads</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="sec" id="how">
+  <h2>How I work.</h2>
+</section>
+<div class="prin">
+  <div><span class="mono">01</span><h4>Apple's frameworks first</h4><p>Neither Snoozly nor StationQC has a single third-party package. If the system can do it, the app feels like it belongs on the phone.</p></div>
+  <div><span class="mono">02</span><h4>Accessibility is part of done</h4><p>Dynamic Type, VoiceOver and high-contrast colours get their own pass before a release, because large text breaks more layouts than anything else.</p></div>
+  <div><span class="mono">03</span><h4>Private by default</h4><p>No account to make, no ads, no tracking. Sync runs through the user's own iCloud.</p></div>
+  <div><span class="mono">04</span><h4>Every language gets the real thing</h4><p>Translated apps get translated screenshots, websites and App Store pages too.</p></div>
+</div>
+
+<div class="arc" id="archive">
+  <details>
+    <summary><b>The archive</b><span class="mono">Earlier projects, kept for the record</span><i aria-hidden="true">+</i></summary>
+    <ul>
+      <li><time class="mono">2025</time><b>Grateful Moments</b><span>A gratitude journal. My way into SwiftUI and SwiftData.</span><span></span></li>
+      <li><time class="mono">2026</time><b>FishCam</b><span>A Raspberry Pi aquarium camera with a temperature probe and an iPhone app.</span><span></span></li>
+      <li><time class="mono">2026</time><b>Planty</b><span>A soil-moisture monitor: Arduino, the board above, and a SwiftUI app.</span><span></span></li>
+      <li><time class="mono">2026</time><b>Sumo robot</b><span>Fight program for a LEGO EV3 sumo bot, in MicroPython.</span><span></span></li>
+      <li><time class="mono">2026</time><b>Sprout Siege</b><span>A lane defence game in one HTML file.</span><span></span></li>
+      <li><time class="mono">2026</time><b>Parts Inventory</b><span>A one-file tracker for my electronics drawers.</span><span></span></li>
+    </ul>
+  </details>
+</div>
+</main>
+
+<footer class="end" id="contact">
+  <div class="end-in">
+    <h2>Got an idea? <span>Let's build it.</span></h2>
+    <div class="cgrid">
+      <div>
+        <p>An app, a board, a robot, or a question about any of them. I read everything.</p>
+        <div class="links">
+          <a href="https://github.com/dantedabramo" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.snoozly.tech" target="_blank" rel="noopener">snoozly.tech</a>
+          <a href="https://stationqc.tech" target="_blank" rel="noopener">stationqc.tech</a>
+        </div>
+      </div>
+      <form id="cform" action="https://formspree.io/f/xjyrvarg" method="POST" novalidate>
+        <div class="f"><label class="mono" for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" placeholder="Your name" required></div>
+        <div class="f"><label class="mono" for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="f wide"><label class="mono" for="c-msg">Message</label><textarea id="c-msg" name="message" placeholder="What are you thinking about building?" required></textarea></div>
+        <input class="hp" id="c-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="send"><button type="submit"><i><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i><span>Send message</span></button><output id="cout" aria-live="polite"></output></div>
+      </form>
+    </div>
+    <div class="fine mono"><span>© <span id="yr">2026</span> Dante D'Abramo</span><span>Designed and built by hand · iPhone model by <a href="https://sketchfab.com/3d-models/phone-17-pro-max-66809964eff043a39d553c3795995008" target="_blank" rel="noopener" style="border-bottom:1px solid rgba(255,255,255,.25)">Ranguel</a>, CC BY 4.0</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+<script src="js/board.js"></script>
+<script src="js/main.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script src="js/scene.js"></script>
+
+<script src="js/chat.js"></script>
+</body>
+</html>
