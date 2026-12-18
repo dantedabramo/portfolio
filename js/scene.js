@@ -40,7 +40,10 @@
     const slot1 = $("#slot1"),
       slot2 = $("#slot2"),
       slot3 = $("#slot3"),
+      slotR = $("#slot4"),
+      slotL = $("#slot5"),
       stateSec = $("#state"),
+      tourSec = $("#tour"),
       benchSec = $("#bench");
     const fls = [...document.querySelectorAll(".fl")];
 
@@ -210,17 +213,32 @@
       if (el.style.visibility !== "visible") el.style.visibility = "visible";
     };
 
-    function updatePhone() {
-      const r1 = slot1.getBoundingClientRect(),
-        r2 = slot2.getBoundingClientRect(),
-        st = stateSec.getBoundingClientRect();
-      const t = smooth(clamp((H * 0.95 - st.top) / (H * 0.95)));
-      const cx = lerp(r1.left + r1.width / 2, r2.left + r2.width / 2, t),
-        cy = lerp(r1.top + r1.height / 2, r2.top + r2.height / 2, t) + intro.y;
-      const q = S.q,
+    function updatePhone(tm) {
+      const st = stateSec.getBoundingClientRect(),
+        tr0 = tourSec.getBoundingClientRect(),
+        inTour = st.bottom < H * 0.2 && tr0.top < H && tr0.bottom > 0;
+      S.mode = inTour ? "tour" : "hero";
+      let cx, cy, hgt, t = 0;
+      const q = inTour ? 0 : S.q,
         sp = smooth(q),
-        hgt =
-          lerp(r1.height, r2.height, t) * (1 + 0.12 * Math.sin(sp * Math.PI));
+        T = S.tour;
+      if (inTour) {
+        // the tour: right, left, right, with a full turn at every change of app
+        const k = smooth(clamp((1 - T.side) / 2)),
+          a = slotR.getBoundingClientRect(),
+          b = slotL.getBoundingClientRect();
+        cx = lerp(a.left + a.width / 2, b.left + b.width / 2, k);
+        cy = lerp(a.top + a.height / 2, b.top + b.height / 2, k) +
+          Math.sin(tm * 0.9) * 6;
+        hgt = lerp(a.height, b.height, k) * (1 - 0.1 * Math.sin(T.turn * Math.PI));
+      } else {
+        const r1 = slot1.getBoundingClientRect(),
+          r2 = slot2.getBoundingClientRect();
+        t = smooth(clamp((H * 0.95 - st.top) / (H * 0.95)));
+        cx = lerp(r1.left + r1.width / 2, r2.left + r2.width / 2, t);
+        cy = lerp(r1.top + r1.height / 2, r2.top + r2.height / 2, t) + intro.y;
+        hgt = lerp(r1.height, r2.height, t) * (1 + 0.12 * Math.sin(sp * Math.PI));
+      }
       const vis = cy + hgt * 0.6 > 0 && cy - hgt * 0.6 < H;
       phone.visible = vis;
       if (!vis) {
@@ -231,24 +249,37 @@
         return false;
       }
 
-      const front = !!S.cur && q < 0.02;
-      baseRy += ((front ? 0 : -18) - baseRy) * 0.08;
-      baseRx += ((front ? 0 : -6) - baseRx) * 0.08;
+      const front = !!S.cur && q < 0.02 && !inTour;
+      baseRy +=
+        ((inTour ? -15 * T.side : front ? 0 : -18) - baseRy) *
+        (inTour ? 0.2 : 0.08);
+      baseRx += ((inTour ? -3 : front ? 0 : -6) - baseRx) * 0.08;
       hxS += (hx - hxS) * 0.07;
       hyS += (hy - hyS) * 0.07;
-      const ry = baseRy + hxS * (front ? 5 : 11) + dragX + sp * 360 + intro.ry,
-        rx = baseRx + hyS * 7 + Math.sin(sp * Math.PI) * 9 + intro.rx;
+      const ry =
+          baseRy +
+          hxS * (front ? 5 : inTour ? 6 : 11) +
+          dragX +
+          sp * 360 +
+          (inTour ? T.turn * 360 : 0) +
+          intro.ry,
+        rx =
+          baseRx +
+          hyS * 7 +
+          Math.sin(sp * Math.PI) * 9 +
+          (inTour ? Math.sin((T.turn % 1) * Math.PI) * 8 : 0) +
+          intro.rx;
       phone.position.set(cx - W / 2, H / 2 - cy, 0);
       phone.scale.setScalar(hgt / BODY_H);
       phone.rotation.set((rx * Math.PI) / 180, (ry * Math.PI) / 180, 0);
       phone.updateMatrixWorld(true);
 
-      // halfway round, the next app takes over the screen
-      if (q > 0.5 && !spunOpen) {
+      // halfway round, the next app takes over the screen (in the tour, the tour picks the screen)
+      if (!inTour && q > 0.5 && !spunOpen) {
         if (S.cur) S.close(true);
         S.openNext();
         spunOpen = true;
-      } else if (q < 0.4 && spunOpen) {
+      } else if (!inTour && q < 0.4 && spunOpen) {
         S.close(true);
         spunOpen = false;
       }
@@ -305,7 +336,9 @@
       showEl(shadowEl);
       // the cards hover in front of the glass
       flOp +=
-        ((!S.cur && q < 0.03 && t < 0.5 && op > 0.8 ? 1 : 0) - flOp) * 0.12;
+        ((!inTour && !S.cur && q < 0.03 && t < 0.5 && op > 0.8 ? 1 : 0) -
+          flOp) *
+        0.12;
       fls.forEach((el, i) => {
         const s = flS[i].v * flOp;
         if (s < 0.01) return hide(el);
@@ -550,7 +583,9 @@
     const nT = tracks.length,
       nP = pads.length,
       nC = comps.length;
-    let step = -1;
+    let step = -1,
+      flipU = 0,
+      spinU = 0;
 
     function updateBoard(tm) {
       const br = benchSec.getBoundingClientRect(),
@@ -598,18 +633,26 @@
         S.spark(p.x, p.y, "#FFE2A0", 7, 20);
       }
       lastJoints = popped;
+      // once it's built, the visitor can flip it, spin it and switch the LEDs
+      const done = b > 0.88;
+      flipU += ((S.flipB && done ? 1 : 0) - flipU) * 0.07;
+      spinU += (S.benchSpin - spinU) * 0.12;
       const flip = smooth(seg(b, 0.62, 0.69)) - smooth(seg(b, 0.82, 0.88));
-      tilt.rotation.x = -0.92 + flip * Math.PI;
-      spin.rotation.z = -0.7 + b * 2.4 + Math.sin(tm * 0.4) * 0.04;
+      tilt.rotation.x = -0.92 + (flip + smooth(flipU)) * Math.PI;
+      spin.rotation.z = -0.7 + b * 2.4 + Math.sin(tm * 0.4) * 0.04 + spinU;
       leds.forEach((L, i) => {
         const on =
-          b >= 0.95
-            ? 1
-            : b > 0.88
-              ? Math.floor(tm * 4) % 3 === i
-                ? 1
-                : 0.06
-              : 0;
+          done && S.ledsTouched
+            ? S.leds[i]
+              ? 1
+              : 0
+            : b >= 0.95
+              ? 1
+              : done
+                ? Math.floor(tm * 4) % 3 === i
+                  ? 1
+                  : 0.06
+                : 0;
         L.v += (on - L.v) * 0.2;
         L.mat.emissiveIntensity = 0.08 + L.v * 3;
         L.glow.material.opacity = L.v * 0.85;
@@ -648,7 +691,7 @@
       );
       S.startDemo(3600);
       G.ticker.add((time) => {
-        const a = updatePhone(),
+        const a = updatePhone(time),
           b = updateBoard(time);
         if (a || b) {
           R.render(scene, cam);

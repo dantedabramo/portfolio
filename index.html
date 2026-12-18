@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css" />
@@ -382,6 +382,7 @@
         >
         <a class="l" href="#now">Now</a>
         <a class="l" href="#apps">Apps</a>
+        <a class="l" href="#play">Play</a>
         <a class="l" href="#bench">Bench</a>
         <a class="cta" href="#contact">Say hello</a>
       </div>
@@ -418,6 +419,20 @@
       </div>
 
       <div class="slot" id="slot1">
+        <svg class="ring" viewBox="0 0 600 600" aria-hidden="true">
+          <path id="ringp" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1-524 0" fill="none" />
+          <text>
+            <textPath href="#ringp" textLength="1640" lengthAdjust="spacing">
+              StationQC · on the App Store ✦ Snoozly · back to App Review soon ✦ Revisit · in development ✦ StationQC · on the App Store ✦ Snoozly · back to App Review soon ✦ Revisit · in development ✦
+            </textPath>
+          </text>
+        </svg>
+        <div class="aura" aria-hidden="true">
+          <i class="on" style="--c: rgba(255, 77, 31, 0.24)"></i
+          ><i data-a="snoozly" style="--c: rgba(139, 124, 246, 0.36)"></i
+          ><i data-a="stationqc" style="--c: rgba(42, 125, 223, 0.32)"></i
+          ><i data-a="revisit" style="--c: rgba(214, 232, 40, 0.42)"></i>
+        </div>
         <span class="hint mono" aria-hidden="true"
           >Drag to spin · tap an app</span
         >
@@ -538,468 +553,559 @@
         </div>
       </section>
 
-      <section class="sec" id="apps">
-        <h2>Three apps. <em>Every screen mine.</em></h2>
-        <p>
-          Each one is built on Apple's own frameworks, with no third-party
-          SDKs, no ads and no tracking.
-        </p>
-      </section>
-
-      <div class="stack">
-        <article class="room snz-r" id="snoozly">
-          <div class="sky" aria-hidden="true"></div>
-          <div class="room-in">
-            <div class="top">
-              <img src="assets/snoozly/icon.svg" alt="" /><strong
-                >Snoozly</strong
-              ><span class="pill mono">iPhone · sleep</span>
-            </div>
-            <div>
-              <h3>Put the phone down. <span>Actually fall asleep.</span></h3>
-              <p class="say">
-                A sleep routine app. It winds you down, rests the apps that keep
-                you up until morning, wakes you with an alarm that rings on
-                silent, and gives you a Sleep Score over breakfast.
-              </p>
-              <ul class="built">
-                <li>
-                  <b>Bedtime Lock</b
-                  ><span
-                    >Screen Time shields across four extensions:
-                    <code>FamilyControls</code>, <code>DeviceActivity</code>,
-                    <code>ManagedSettings</code>.</span
-                  >
-                </li>
-                <li>
-                  <b>Play to unlock</b
-                  ><span
-                    >Eight mini-games stand between you and your phone, from a
-                    Stroop colour test to quick maths.</span
-                  >
-                </li>
-                <li>
-                  <b>Sleep Score</b
-                  ><span
-                    >0 to 100 from Apple Health sleep data and a morning
-                    check-in, with <span class="gold">crystals</span> to
-                    collect.</span
-                  >
-                </li>
-                <li>
-                  <b>Alarm and sounds</b
-                  ><span
-                    ><code>AlarmKit</code> wake alarm, ten sleep sounds with a
-                    mixer, three Live Activities, five widgets.</span
-                  >
-                </li>
-              </ul>
-              <div class="nums">
-                <div>
-                  <b data-count="57226">57,226</b
-                  ><span class="mono">lines of Swift</span>
-                </div>
-                <div><b>8</b><span class="mono">targets</span></div>
-                <div>
-                  <b data-count="1610">1,610</b
-                  ><span class="mono">strings × 7 languages</span>
-                </div>
-              </div>
-              <a
-                class="go"
-                href="https://www.snoozly.tech"
-                target="_blank"
-                rel="noopener"
-                ><i
-                  ><svg viewBox="0 0 24 24">
-                    <path d="M7 17L17 7M9 7h8v8" /></svg></i
-                >snoozly.tech</a
-              >
-            </div>
-            <div class="vis fan">
-              <div class="phone">
-                <div class="fr">
-                  <div class="scr">
-                    <div class="isl"></div>
-                    <img
-                      src="assets/snoozly/shots/lock-800.webp"
-                      srcset="assets/snoozly/shots/lock-400.webp 400w, assets/snoozly/shots/lock-800.webp 800w"
-                      sizes="(max-width: 900px) 30vw, 220px"
-                      alt="Bedtime Lock counting down to 7:00 AM, with five apps and two categories resting"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="phone">
-                <div class="fr">
-                  <div class="scr">
-                    <div class="isl"></div>
-                    <img
-                      src="assets/snoozly/shots/tonight-800.webp"
-                      srcset="assets/snoozly/shots/tonight-400.webp 400w, assets/snoozly/shots/tonight-800.webp 800w"
-                      sizes="(max-width: 900px) 30vw, 220px"
-                      alt="The Tonight tab with a Sleep Score of 94 and a tip for tonight"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="phone">
-                <div class="fr">
-                  <div class="scr">
-                    <div class="isl"></div>
-                    <img
-                      src="assets/snoozly/shots/sleep-800.webp"
-                      srcset="assets/snoozly/shots/sleep-400.webp 400w, assets/snoozly/shots/sleep-800.webp 800w"
-                      sizes="(max-width: 900px) 30vw, 220px"
-                      alt="Last night’s sleep stages and the week’s sleep from Apple Health"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="room sqc-r" id="stationqc">
-          <div class="room-in">
-            <div class="top">
-              <img src="assets/stationqc/icon.png" alt="" /><strong
-                >StationQC</strong
-              ><span class="pill mono">iPhone · CarPlay</span>
-            </div>
-            <div class="vis fan">
-              <img
-                class="stk a"
-                src="assets/stationqc/saved-money.webp"
-                alt=""
-                loading="lazy"
-              />
-              <img
-                class="stk b"
-                src="assets/stationqc/road-trip.webp"
-                alt=""
-                loading="lazy"
-              />
-              <div class="phone">
-                <div class="fr">
-                  <div class="scr">
-                    <div class="isl"></div>
-                    <img
-                      src="assets/stationqc/shots/station-800.webp"
-                      srcset="assets/stationqc/shots/station-400.webp 400w, assets/stationqc/shots/station-800.webp 800w"
-                      sizes="(max-width: 900px) 30vw, 220px"
-                      alt="An Esso in Laval at 145.9¢, the best price around and 5.4¢ below the area average"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="phone">
-                <div class="fr">
-                  <div class="scr">
-                    <div class="isl"></div>
-                    <img
-                      src="assets/stationqc/shots/map-800.webp"
-                      srcset="assets/stationqc/shots/map-400.webp 400w, assets/stationqc/shots/map-800.webp 800w"
-                      sizes="(max-width: 900px) 30vw, 220px"
-                      alt="The map around Laval with green, blue and red price pins"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="phone">
-                <div class="fr">
-                  <div class="scr">
-                    <div class="isl"></div>
-                    <img
-                      src="assets/stationqc/shots/trip-800.webp"
-                      srcset="assets/stationqc/shots/trip-400.webp 400w, assets/stationqc/shots/trip-800.webp 800w"
-                      sizes="(max-width: 900px) 30vw, 220px"
-                      alt="The trip planner: Laval to Québec City, 269 km, about $34.62 in fuel"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>The right stop. <span>The right price.</span></h3>
-              <p class="say">
-                Every gas station in Québec on one map, each coloured against
-                the stations around it, so a good price is obvious before you
-                pull in.
-              </p>
-              <div class="price" aria-hidden="true">
-                <i style="background: #00a568">145.9¢ cheapest</i
-                ><i style="background: #1e6fd0">151.3¢ average</i
-                ><i style="background: #e53935">167.9¢ high</i>
-              </div>
-              <ul class="built">
-                <li>
-                  <b>Price map</b
-                  ><span
-                    ><code>MapKit</code> with recent prices from Gas Québec
-                    across 12 brands and three fuel grades.</span
-                  >
-                </li>
-                <li>
-                  <b>Trip planner</b
-                  ><span
-                    >Finds the cheap stops along your route and tells you what
-                    the drive will cost.</span
-                  >
-                </li>
-                <li>
-                  <b>Scout Mode</b
-                  ><span
-                    >Background location and time-sensitive alerts when cheap
-                    gas is nearby or a watched price drops.</span
-                  >
-                </li>
-                <li>
-                  <b>Everywhere else</b
-                  ><span
-                    ><code>CarPlay</code>, a Trends widget, Siri, Control Center,
-                    <code>WeatherKit</code>, station sharing, and eight iMessage
-                    stickers in two languages.</span
-                  >
-                </li>
-              </ul>
-              <div class="nums">
-                <div>
-                  <b data-count="22874">22,874</b
-                  ><span class="mono">lines of Swift</span>
-                </div>
-                <div><b>4</b><span class="mono">targets</span></div>
-                <div>
-                  <b>EN + FR</b><span class="mono">fully bilingual</span>
-                </div>
-              </div>
-              <div class="gos">
-                <a
-                  class="go"
-                  href="https://apps.apple.com/us/app/stationqc-quebec-gas-prices/id6816491796"
-                  target="_blank"
-                  rel="noopener"
-                  ><i
-                    ><svg viewBox="0 0 24 24">
-                      <path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg></i
-                  >Get it on the App Store</a
-                >
-                <a
-                  class="go alt"
-                  href="https://stationqc.tech"
-                  target="_blank"
-                  rel="noopener"
-                  ><i
-                    ><svg viewBox="0 0 24 24">
-                      <path d="M7 17L17 7M9 7h8v8" /></svg></i
-                  >stationqc.tech</a
-                >
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="room rev-r" id="revisit">
-          <div class="room-in">
-            <div class="top">
-              <svg aria-hidden="true"><use href="#rv" /></svg
-              ><strong>Revisit</strong
-              ><span class="pill mono">In development</span>
-            </div>
-            <div>
-              <h3>
-                Save anything. It comes back <span>when it matters.</span>
-              </h3>
-              <p class="say">
-                Links, screenshots and ideas usually get saved and forgotten.
-                Revisit sorts them on its own and hands a few back each morning,
-                on iPhone, iPad and Mac.
-              </p>
-              <div class="intents" aria-label="The five kinds of save">
-                <i style="background: #d4ebff; color: #164c7e">Read</i
-                ><i style="background: #d4f0dc; color: #035a31">Try</i
-                ><i style="background: #ffe0d2; color: #753515">Buy</i
-                ><i style="background: #f6edb7; color: #574a00">Idea</i
-                ><i style="background: #e4e4e4; color: #4a4a4a">Reference</i>
-              </div>
-              <ul class="built">
-                <li>
-                  <b>Resurfacing</b
-                  ><span
-                    >Each kind of save has its own schedule. Reads return after
-                    2, 7 and 21 days; ideas after 7, 30, 90 and 180. Today's
-                    cards can sit on the Lock Screen as a Live Activity.</span
-                  >
-                </li>
-                <li>
-                  <b>Filing</b
-                  ><span
-                    >Rules and Apple's <code>FoundationModels</code> file each
-                    save on the device. When it isn't sure, it asks, and it
-                    learns from the answer.</span
-                  >
-                </li>
-                <li>
-                  <b>Search</b
-                  ><span
-                    ><code>NaturalLanguage</code> matches by meaning, and plain
-                    phrases like “places in Montreal” turn into filters you can
-                    remove.</span
-                  >
-                </li>
-                <li>
-                  <b>Capture</b
-                  ><span
-                    >A share sheet that files a save before it closes, voice
-                    notes turned into text on the device with
-                    <code>Speech</code>, and Control Center buttons.</span
-                  >
-                </li>
-                <li>
-                  <b>Relay</b
-                  ><span
-                    >A Cloudflare Worker stands between the app and Gemini, so no
-                    key ships in the app. It checks Apple's signed receipts and
-                    keeps a credit balance, never your saves.</span
-                  >
-                </li>
-              </ul>
-              <div class="nums">
-                <div>
-                  <b data-count="30728">30,728</b
-                  ><span class="mono">lines so far</span>
-                </div>
-                <div>
-                  <b>3</b><span class="mono">platforms, one codebase</span>
-                </div>
-                <div>
-                  <b>5</b><span class="mono">targets, widgets included</span>
-                </div>
-              </div>
-            </div>
-            <div class="vis duo">
-              <div class="pad">
-                <img
-                  src="assets/revisit/shots/ipad-today-dark-1400.webp"
-                  srcset="assets/revisit/shots/ipad-today-dark-800.webp 800w, assets/revisit/shots/ipad-today-dark-1400.webp 1400w"
-                  sizes="(max-width: 900px) 88vw, 600px"
-                  width="1400"
-                  height="1050"
-                  alt="Revisit on iPad in dark mode: the sidebar, today's three cards and what comes back this week"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="phone ph">
-                <div class="fr">
-                  <div class="scr">
-                    <div class="isl"></div>
-                    <img
-                      src="assets/revisit/shots/today-800.webp"
-                      srcset="assets/revisit/shots/today-400.webp 400w, assets/revisit/shots/today-800.webp 800w"
-                      sizes="(max-width: 900px) 28vw, 190px"
-                      alt="Revisit’s Today screen on iPhone: a bagel shop to try, saved four weeks ago"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <section class="led" id="work">
-        <div class="stick">
-          <h2>The part <em>you don't see.</em></h2>
+      <section class="story" id="apps" aria-labelledby="apps-h">
+        <div class="sec story-head">
+          <h2 id="apps-h">Three apps. <em>Every screen mine.</em></h2>
           <p>
-            Writing the code is maybe half of it. This is everything my three
-            apps have needed so far, counted from the projects themselves.
+            Each one is built on Apple's own frameworks, with no third-party
+            SDKs, no ads and no tracking. Scroll, and the phone walks you
+            through them.
           </p>
-          <div class="who mono">
-            <span class="icons"
-              ><img src="assets/snoozly/icon.svg" alt="" /><img
-                src="assets/stationqc/icon.png"
-                alt="" /><svg aria-hidden="true"><use href="#rv" /></svg></span
-            >Three apps · counted December 2026
+        </div>
+
+        <div class="tour" id="tour">
+          <div class="tour-pin" id="tourPin" data-w="0">
+            <div class="worlds" aria-hidden="true">
+              <div class="wd wd-snz">
+                <div class="night"></div>
+                <div class="stars"></div>
+                <span class="zz"><i>z</i><i>z</i><i>z</i></span>
+              </div>
+              <div class="wd wd-sqc">
+                <canvas class="qc-bg"></canvas>
+                <div class="glow"></div>
+              </div>
+              <div class="wd wd-rev">
+                <div class="grain"></div>
+                <div class="pad">
+                  <img
+                    src="assets/revisit/shots/ipad-today-dark-1400.webp"
+                    srcset="assets/revisit/shots/ipad-today-dark-800.webp 800w, assets/revisit/shots/ipad-today-dark-1400.webp 1400w"
+                    sizes="48vw"
+                    width="1400"
+                    height="1050"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="saves">
+                  <i style="--c: #d4ebff; --t: #164c7e">Read</i>
+                  <i style="--c: #d4f0dc; --t: #035a31">Try</i>
+                  <i style="--c: #ffe0d2; --t: #753515">Buy</i>
+                  <i style="--c: #f6edb7; --t: #574a00">Idea</i>
+                  <i style="--c: #e4e4e4; --t: #4a4a4a">Reference</i>
+                </div>
+              </div>
+            </div>
+
+            <div class="tour-in">
+              <article class="ch snz" id="snoozly" data-app="snoozly">
+                <div class="ch-top">
+                  <img src="assets/snoozly/icon.svg" alt="" /><strong>Snoozly</strong
+                  ><span class="pill mono">Back to App Review soon</span>
+                </div>
+                <h3>Put the phone down. <span>Actually fall asleep.</span></h3>
+                <p class="say">
+                  A sleep routine app. It winds you down, rests the apps that
+                  keep you up until morning, wakes you with an alarm that rings
+                  on silent, and gives you a Sleep Score over breakfast.
+                </p>
+                <ol class="beats">
+                  <li data-shot="1">
+                    <b>Bedtime Lock</b
+                    ><span
+                      >Screen Time shields across four extensions:
+                      <code>FamilyControls</code>, <code>DeviceActivity</code>,
+                      <code>ManagedSettings</code>.</span
+                    >
+                  </li>
+                  <li data-shot="2">
+                    <b>Play to unlock</b
+                    ><span
+                      >Eight mini-games stand between you and your phone, from
+                      a Stroop colour test to quick maths.</span
+                    >
+                  </li>
+                  <li data-shot="4">
+                    <b>Sleep Score</b
+                    ><span
+                      >0 to 100 from Apple Health sleep data and a morning
+                      check-in, with crystals to collect.</span
+                    >
+                  </li>
+                  <li data-shot="3">
+                    <b>Wind-down, alarm and sounds</b
+                    ><span
+                      >An <code>AlarmKit</code> wake alarm, ten sleep sounds
+                      with a mixer, three Live Activities and five
+                      widgets.</span
+                    >
+                  </li>
+                </ol>
+                <div class="ch-foot">
+                  <div class="nums">
+                    <div>
+                      <b data-count="57226">57,226</b
+                      ><span class="mono">lines of Swift</span>
+                    </div>
+                    <div><b>8</b><span class="mono">targets</span></div>
+                    <div>
+                      <b>7</b><span class="mono">languages</span>
+                    </div>
+                  </div>
+                  <div class="gos">
+                    <a
+                      class="go"
+                      href="https://www.snoozly.tech"
+                      target="_blank"
+                      rel="noopener"
+                      ><i
+                        ><svg viewBox="0 0 24 24">
+                          <path d="M7 17L17 7M9 7h8v8" /></svg></i
+                      >snoozly.tech</a
+                    >
+                  </div>
+                </div>
+                <div class="phone ch-ph">
+                  <div class="fr">
+                    <div class="scr">
+                      <div class="isl"></div>
+                      <img
+                        src="assets/snoozly/shots/lock-800.webp"
+                        srcset="assets/snoozly/shots/lock-400.webp 400w, assets/snoozly/shots/lock-800.webp 800w"
+                        sizes="(max-width: 900px) 60vw, 280px"
+                        alt="Bedtime Lock counting down to 7:00 AM, with five apps and two categories resting"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ch sqc" id="stationqc" data-app="stationqc">
+                <div class="ch-top">
+                  <img src="assets/stationqc/icon.png" alt="" /><strong
+                    >StationQC</strong
+                  ><span class="pill mono ok">On the App Store</span>
+                </div>
+                <h3>The right stop. <span>The right price.</span></h3>
+                <p class="say">
+                  Every gas station in Québec on one map, each coloured against
+                  the stations around it, so a good price is obvious before you
+                  pull in.
+                </p>
+                <ol class="beats">
+                  <li data-shot="0">
+                    <b>Price map</b
+                    ><span
+                      ><code>MapKit</code> with recent prices from Gas Québec
+                      across 12 brands and three fuel grades.</span
+                    >
+                  </li>
+                  <li data-shot="1">
+                    <b>Green, blue or red</b
+                    ><span
+                      >Every station against its neighbours. This Esso is 5.4¢
+                      below the area average.</span
+                    >
+                  </li>
+                  <li data-shot="4">
+                    <b>Trip planner</b
+                    ><span
+                      >Finds the cheap stops along your route and tells you what
+                      the drive will cost.</span
+                    >
+                  </li>
+                  <li data-shot="2">
+                    <b>Trends, Scout Mode, CarPlay</b
+                    ><span
+                      >The cheapest day and hours to fill up, alerts when a
+                      watched price drops, and <code>CarPlay</code>, a Trends
+                      widget, Siri and Control Center.</span
+                    >
+                  </li>
+                </ol>
+                <div class="ch-foot">
+                  <div class="nums">
+                    <div>
+                      <b data-count="22874">22,874</b
+                      ><span class="mono">lines of Swift</span>
+                    </div>
+                    <div><b>4</b><span class="mono">targets</span></div>
+                    <div>
+                      <b>EN + FR</b><span class="mono">fully bilingual</span>
+                    </div>
+                  </div>
+                  <div class="gos">
+                    <a
+                      class="go"
+                      href="https://apps.apple.com/us/app/stationqc-quebec-gas-prices/id6816491796"
+                      target="_blank"
+                      rel="noopener"
+                      ><i
+                        ><svg viewBox="0 0 24 24">
+                          <path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg></i
+                      >Get it on the App Store</a
+                    >
+                    <a
+                      class="go alt"
+                      href="https://stationqc.tech"
+                      target="_blank"
+                      rel="noopener"
+                      ><i
+                        ><svg viewBox="0 0 24 24">
+                          <path d="M7 17L17 7M9 7h8v8" /></svg></i
+                      >stationqc.tech</a
+                    >
+                  </div>
+                </div>
+                <div class="phone ch-ph">
+                  <div class="fr">
+                    <div class="scr">
+                      <div class="isl"></div>
+                      <img
+                        src="assets/stationqc/shots/map-800.webp"
+                        srcset="assets/stationqc/shots/map-400.webp 400w, assets/stationqc/shots/map-800.webp 800w"
+                        sizes="(max-width: 900px) 60vw, 280px"
+                        alt="The map around Laval with green, blue and red price pins"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ch rev" id="revisit" data-app="revisit">
+                <div class="ch-top">
+                  <svg aria-hidden="true"><use href="#rv" /></svg
+                  ><strong>Revisit</strong
+                  ><span class="pill mono dev">In development</span>
+                </div>
+                <h3>
+                  Save anything. It comes back <span>when it matters.</span>
+                </h3>
+                <p class="say">
+                  Links, screenshots and ideas usually get saved and forgotten.
+                  Revisit sorts them on its own and hands a few back each
+                  morning, on iPhone, iPad and Mac.
+                </p>
+                <ol class="beats">
+                  <li data-shot="0">
+                    <b>Resurfacing</b
+                    ><span
+                      >Each kind of save has its own schedule. Reads return
+                      after 2, 7 and 21 days; ideas after 7, 30, 90 and
+                      180.</span
+                    >
+                  </li>
+                  <li data-shot="1">
+                    <b>Filing</b
+                    ><span
+                      >Rules and Apple's <code>FoundationModels</code> file each
+                      save on the device. When it isn't sure, it asks.</span
+                    >
+                  </li>
+                  <li data-shot="3">
+                    <b>Search</b
+                    ><span
+                      ><code>NaturalLanguage</code> matches by meaning, and
+                      “places in Montreal” turns into filters you can
+                      remove.</span
+                    >
+                  </li>
+                  <li data-shot="4">
+                    <b>Capture</b
+                    ><span
+                      >A share sheet that files a save before it closes, and
+                      voice notes turned into text on the device with
+                      <code>Speech</code>.</span
+                    >
+                  </li>
+                </ol>
+                <div class="ch-foot">
+                  <div class="nums">
+                    <div>
+                      <b data-count="30728">30,728</b
+                      ><span class="mono">lines so far</span>
+                    </div>
+                    <div><b>3</b><span class="mono">platforms</span></div>
+                    <div><b>5</b><span class="mono">targets</span></div>
+                  </div>
+                  <div class="gos">
+                    <a
+                      class="go"
+                      href="https://dantedabramo.github.io/revisit-app/"
+                      target="_blank"
+                      rel="noopener"
+                      ><i
+                        ><svg viewBox="0 0 24 24">
+                          <path d="M7 17L17 7M9 7h8v8" /></svg></i
+                      >Revisit's website</a
+                    >
+                  </div>
+                </div>
+                <div class="phone ch-ph">
+                  <div class="fr">
+                    <div class="scr">
+                      <div class="isl"></div>
+                      <img
+                        src="assets/revisit/shots/today-800.webp"
+                        srcset="assets/revisit/shots/today-400.webp 400w, assets/revisit/shots/today-800.webp 800w"
+                        sizes="(max-width: 900px) 60vw, 280px"
+                        alt="Revisit’s Today screen: a bagel shop to try, saved four weeks ago"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <div class="tslot" aria-hidden="true">
+                <div class="slot" id="slot4"></div>
+                <div class="slot" id="slot5"></div>
+              </div>
+            </div>
+
+            <nav class="rail" aria-label="Jump to an app">
+              <a href="#snoozly"><i><u></u></i><span>Snoozly</span></a>
+              <a href="#stationqc"><i><u></u></i><span>StationQC</span></a>
+              <a href="#revisit"><i><u></u></i><span>Revisit</span></a>
+            </nav>
           </div>
         </div>
-        <div class="rows">
-          <div class="row">
-            <b data-count="437">437</b>
-            <div>
-              <h4>Swift files, written and rewritten</h4>
-              <p>
-                110,828 lines across three apps. Snoozly alone went through a full redesign in November that threw a lot of the first version away.
-              </p>
+      </section>
+
+      <section class="play" id="play" aria-labelledby="play-h">
+        <div class="sec">
+          <h2 id="play-h">Don't take my word for it. <em>Have a go.</em></h2>
+          <p>
+            Three small web versions of each app's best moment, built for this
+            page. The real ones live on the phone.
+          </p>
+        </div>
+
+        <div class="pg">
+          <article class="pt pt-sqc" aria-labelledby="qc-h">
+            <div class="pt-head">
+              <img src="assets/stationqc/icon.png" alt="" />
+              <div>
+                <h3 id="qc-h">Québec's gas prices, right now</h3>
+                <p>
+                  Every city with a station, coloured against the rest of the
+                  province. The app does this street by street.
+                </p>
+              </div>
             </div>
+            <div class="qc">
+              <div class="qc-ctl">
+                <div class="seg" role="group" aria-label="Fuel">
+                  <button aria-pressed="true" data-f="regular">Regular</button
+                  ><button aria-pressed="false" data-f="premium">Premium</button
+                  ><button aria-pressed="false" data-f="diesel">Diesel</button>
+                </div>
+                <div class="seg" role="group" aria-label="Area">
+                  <button aria-pressed="true" data-v="qc">Province</button
+                  ><button aria-pressed="false" data-v="mtl">Montréal</button>
+                </div>
+                <label class="find"
+                  ><span class="sr">Find a city</span
+                  ><input
+                    id="qc-find"
+                    list="qc-cities"
+                    placeholder="Find a city"
+                    autocomplete="off" /><datalist id="qc-cities"></datalist
+                ></label>
+              </div>
+              <div class="qc-map">
+                <canvas id="qc-cv" role="img" aria-label="Map of Québec with a dot for every city that has a gas station, coloured by price"></canvas>
+                <div class="qc-tip" id="qc-tip" hidden></div>
+                <p class="qc-load mono" id="qc-load">Loading prices…</p>
+              </div>
+              <aside class="qc-side">
+                <div class="qc-avg">
+                  <span class="mono">Province average</span>
+                  <b id="qc-avg">–</b>
+                  <span class="mono" id="qc-n"></span>
+                </div>
+                <div class="qc-key mono" id="qc-key">
+                  <span><i style="background: #00a568"></i><em>Cheapest quarter</em></span>
+                  <span><i style="background: #1e6fd0"></i><em>Middle</em></span>
+                  <span><i style="background: #e53935"></i><em>Priciest quarter</em></span>
+                </div>
+                <div class="qc-top">
+                  <span class="mono">Cheapest cities</span>
+                  <ol id="qc-top"></ol>
+                </div>
+              </aside>
+            </div>
+            <p class="qc-src mono">
+              <span id="qc-when">Recent prices, not real time.</span>
+              Prices: Régie de l'énergie du Québec, via
+              <a href="https://www.gasquebec.ca/" target="_blank" rel="noopener">Gas Quebec</a>
+              (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)
+            </p>
+          </article>
+
+          <article class="pt pt-snz" aria-labelledby="bl-h">
+            <div class="pt-head">
+              <img src="assets/snoozly/icon.svg" alt="" />
+              <div>
+                <h3 id="bl-h">Try the Bedtime Lock</h3>
+                <p>
+                  Set a bedtime, lock up, then play your way back in. In the app
+                  it's a real Screen Time lock. Here it's just for fun.
+                </p>
+              </div>
+            </div>
+            <div class="bl" id="bl" data-s="set">
+              <div class="bl-v bl-set">
+                <span class="mono">Bedtime tonight</span>
+                <div class="bl-time">
+                  <button class="rnd" data-m="-15" aria-label="15 minutes earlier">−</button>
+                  <b id="bl-bed">10:30 PM</b>
+                  <button class="rnd" data-m="15" aria-label="15 minutes later">+</button>
+                </div>
+                <p class="bl-in"><span>Bedtime in</span> <b id="bl-in">–</b></p>
+                <div class="bl-apps" aria-label="Apps that rest at bedtime">
+                  <i style="--c: #ff6b8b">Social</i><i style="--c: #ffb44c">Video</i
+                  ><i style="--c: #7ee0b8">Games</i>
+                </div>
+                <button class="bl-go" data-to="lock">Lock now</button>
+              </div>
+              <div class="bl-v bl-lock">
+                <img class="bl-cr" src="assets/snoozly/creature.svg" alt="" />
+                <span class="mono">Locked until</span>
+                <b class="bl-big">7:00 AM</b>
+                <p class="bl-in"><b id="bl-left">–</b> <span>of rest left</span></p>
+                <p class="bl-rest">3 apps resting</p>
+                <button class="bl-go" data-to="game">Tap to unlock for 15 minutes</button>
+              </div>
+              <div class="bl-v bl-game">
+                <p class="bl-q">Tap the color you see, not the word you read</p>
+                <div class="bl-word" id="bl-word" aria-live="polite"></div>
+                <p class="bl-d mono" id="bl-d">1 of 3</p>
+                <div class="bl-inks" id="bl-inks"></div>
+                <button class="bl-x" data-to="lock">Not now</button>
+              </div>
+              <div class="bl-v bl-open">
+                <span class="mono">Unlocked for 15 minutes.</span>
+                <b class="bl-big" id="bl-15">15:00</b>
+                <p class="bl-in"><span>Then it locks again.</span></p>
+                <button class="bl-go" data-to="lock">Back to bed</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pt pt-rev" aria-labelledby="rv-h">
+            <div class="pt-head">
+              <svg aria-hidden="true"><use href="#rv" /></svg>
+              <div>
+                <h3 id="rv-h">Today's cards</h3>
+                <p>
+                  Swipe right to keep, left to let go. Revisit brings each one
+                  back on its own schedule.
+                </p>
+              </div>
+            </div>
+            <div class="rvd" id="rvd">
+              <div class="rv-stack" id="rv-stack"></div>
+              <div class="rv-acts">
+                <button data-a="keep"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z" /></svg>Keep</button>
+                <button data-a="snooze"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>Snooze</button>
+                <button data-a="letGo"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7S5 18 4 15l-1.5-3.5a1.5 1.5 0 0 1 2.6-1.4L8 13" /></svg>Let go</button>
+              </div>
+              <p class="rv-out mono" id="rv-out" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="led" id="work" aria-labelledby="work-h">
+        <div class="led-head">
+          <h2 id="work-h">The part <em>you don't see.</em></h2>
+          <p>
+            Writing the code is maybe half of it. This is everything my three
+            apps have needed so far, counted from the projects themselves in
+            December 2026.
+          </p>
+        </div>
+        <div class="bento">
+          <div class="bt bt-lines">
+            <span class="mono">Lines of Swift</span>
+            <b class="big" data-count="110828">110,828</b>
+            <div class="split" aria-hidden="true">
+              <i style="--w: 57226; --c: #8b7cf6"></i
+              ><i style="--w: 22874; --c: #2a7ddf"></i
+              ><i style="--w: 30728; --c: #c9d93a"></i>
+            </div>
+            <ul class="legend mono">
+              <li><i style="--c: #8b7cf6"></i>Snoozly 57,226</li>
+              <li><i style="--c: #2a7ddf"></i>StationQC 22,874</li>
+              <li><i style="--c: #c9d93a"></i>Revisit 30,728</li>
+            </ul>
+            <div class="files" aria-hidden="true"></div>
+            <p>
+              437 Swift files, one square each. Snoozly alone went through a
+              full redesign in November that threw a lot of the first version
+              away.
+            </p>
           </div>
-          <div class="row">
-            <b>17</b>
-            <div>
-              <h4>Separate programs</h4>
-              <p>
-                Apps, widgets, Live Activities, four Screen Time extensions, a share sheet, a sticker pack and their test targets. Each runs in its own sandbox and has to agree with the others.
-              </p>
-            </div>
+          <div class="bt bt-tgt">
+            <span class="mono">Separate programs</span>
+            <b class="big">17</b>
+            <div class="chips" aria-hidden="true"></div>
+            <p>
+              Apps, widgets, Live Activities, four Screen Time extensions, a
+              share sheet, a sticker pack and their tests. Each runs in its own
+              sandbox and has to agree with the others.
+            </p>
           </div>
-          <div class="row">
-            <b data-count="2332">2,332</b>
-            <div>
-              <h4>Strings, translated</h4>
-              <p>
-                Snoozly in seven languages, StationQC in English and Québec French, checked so nothing gets cut off at large text sizes.
-              </p>
-            </div>
+          <div class="bt bt-lang">
+            <span class="mono">Strings, translated</span>
+            <b class="big" data-count="2332">2,332</b>
+            <p class="say-it" aria-hidden="true"><span id="say-it">Bedtime Lock</span></p>
+            <p>
+              Snoozly in seven languages, StationQC in English and Québec
+              French, checked so nothing gets cut off at large text sizes.
+            </p>
           </div>
-          <div class="row">
-            <b>88</b>
-            <div>
-              <h4>App Store screenshots</h4>
-              <p>
-                Seventy for Snoozly and eighteen for StationQC, one set for every language, each staged with demo data and laid out by hand.
-              </p>
-            </div>
+          <div class="bt bt-tests">
+            <span class="mono">Lines of tests</span>
+            <b class="big" data-count="9251">9,251</b>
+            <p>
+              Because a sleep alarm that fails at 3 AM, a price that is wrong at
+              the pump, or a game that loses your progress is worse than no app.
+            </p>
           </div>
-          <div class="row">
-            <b>56</b>
-            <div>
-              <h4>Web pages</h4>
-              <p>
-                snoozly.tech in seven languages, generated by a build script I wrote, and stationqc.tech with its own station pages.
-              </p>
+          <div class="bt bt-shots">
+            <span class="mono">App Store screenshots</span>
+            <b class="big">88</b>
+            <div class="mini" aria-hidden="true">
+              <img src="assets/snoozly/shots/tonight-400.webp" alt="" loading="lazy" decoding="async" />
+              <img src="assets/stationqc/shots/station-400.webp" alt="" loading="lazy" decoding="async" />
+              <img src="assets/snoozly/shots/crystals-400.webp" alt="" loading="lazy" decoding="async" />
             </div>
+            <p>
+              Seventy for Snoozly and eighteen for StationQC, one set for every
+              language, each staged with demo data and laid out by hand.
+            </p>
           </div>
-          <div class="row">
-            <b data-count="9251">9,251</b>
-            <div>
-              <h4>Lines of tests</h4>
-              <p>
-                Because a sleep alarm that fails at 3 AM, a price that is wrong at the pump, or a game that loses your progress is worse than no app.
-              </p>
-            </div>
+          <div class="bt bt-web">
+            <span class="mono">Web pages</span>
+            <b class="big">56</b>
+            <p>
+              snoozly.tech in seven languages, generated by a build script I
+              wrote, and stationqc.tech with its own station pages.
+            </p>
           </div>
-          <div class="row">
-            <b>0</b>
-            <div>
-              <h4>Third-party packages</h4>
-              <p>
-                Every one of the three apps is built only on Apple's frameworks.
-              </p>
-            </div>
+          <div class="bt bt-zero">
+            <span class="mono">Third-party packages</span>
+            <b class="big">0</b>
+            <p>Every one of the three apps is built only on Apple's frameworks.</p>
           </div>
         </div>
       </section>
@@ -1061,6 +1167,13 @@
                 </li>
               </ol>
               <div class="bar" aria-hidden="true"><i id="bbar"></i></div>
+              <div class="tools" id="tools" role="group" aria-label="Play with the board">
+                <span class="mono">Your turn</span>
+                <button class="ledb" data-led="0" aria-pressed="true" style="--c: #12b85c">Green LED</button
+                ><button class="ledb" data-led="1" aria-pressed="true" style="--c: #e8b40c">Yellow LED</button
+                ><button class="ledb" data-led="2" aria-pressed="true" style="--c: #1f6fff">Blue LED</button
+                ><button class="fb" aria-pressed="false">Flip it over</button>
+              </div>
             </div>
             <div class="b-vis">
               <div class="bslot" id="slot3">
@@ -1263,7 +1376,7 @@
               </div>
               <p class="cap mono">
                 One of my boards, rebuilt from its KiCad file · 59 mm · 46
-                tracks · 27 pads
+                tracks · 27 pads<span class="drag"> · drag it to spin</span>
               </p>
             </div>
           </div>
@@ -1441,6 +1554,7 @@
             </div>
           </form>
         </div>
+        <p class="mark" aria-hidden="true">Dante D'Abramo</p>
         <div class="fine mono">
           <span>© <span id="yr">2026</span> Dante D'Abramo</span
           ><span
@@ -1463,6 +1577,7 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="js/board.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/play.js"></script>
     <script type="importmap">
       {
         "imports": {
