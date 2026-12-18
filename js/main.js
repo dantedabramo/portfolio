@@ -738,16 +738,18 @@
           { yPercent: 5, scale: 1.08 },
           { yPercent: -5, scale: 1.08, ease: "none", scrollTrigger: sc },
         );
-        G.fromTo(
-          $$(".stk.a", room),
-          { y: 70, rotate: -20 },
-          { y: -70, rotate: -6, ease: "none", scrollTrigger: sc },
-        );
-        G.fromTo(
-          $$(".stk.b", room),
-          { y: 90, rotate: 18 },
-          { y: -90, rotate: 4, ease: "none", scrollTrigger: sc },
-        );
+        if ($(".stk", room)) {
+          G.fromTo(
+            $$(".stk.a", room),
+            { y: 70, rotate: -20 },
+            { y: -70, rotate: -6, ease: "none", scrollTrigger: sc },
+          );
+          G.fromTo(
+            $$(".stk.b", room),
+            { y: 90, rotate: 18 },
+            { y: -90, rotate: 4, ease: "none", scrollTrigger: sc },
+          );
+        }
       }
       const sky = $(".sky", room);
       if (sky)
@@ -779,7 +781,7 @@
         });
       const duo = $(".duo", room);
       if (duo) {
-        G.from($(".mac", duo), {
+        G.from($(".pad", duo), {
           y: 70,
           opacity: 0,
           rotateX: 14,

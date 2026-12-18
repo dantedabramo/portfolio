@@ -1282,6 +1282,30 @@ h3 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.gos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.gos .go {
+  margin-top: 0;
+}
+.room .go.alt {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--rl);
+}
+.room .go.alt:hover {
+  filter: none;
+  box-shadow: inset 0 0 0 1px var(--f2);
+}
+.room .go.alt i {
+  background: var(--acc);
+}
+.room .go.alt svg {
+  stroke: var(--on);
+}
 .fan {
   position: relative;
   display: grid;
@@ -1437,12 +1461,21 @@ h3 {
   position: relative;
   padding: 0 0 6% 0;
 }
-.duo .mac {
-  width: 100%;
-  border-radius: 12px;
+.duo .pad {
+  width: 92%;
+  padding: 2.1%;
+  border-radius: 4.6% / 6.1%;
+  background: #0d0d0f;
   box-shadow:
-    0 40px 70px -34px rgba(17, 17, 17, 0.6),
-    0 0 0 1px rgba(17, 17, 17, 0.14);
+    inset 0 0 0 1px #2a2b30,
+    0 0 0 1.5px #b9b6af,
+    0 40px 70px -34px rgba(17, 17, 17, 0.6);
+}
+.duo .pad img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2.9% / 3.9%;
 }
 .duo .ph {
   position: absolute;
