@@ -30,6 +30,8 @@
     const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
     const { RoomEnvironment } =
       await import("three/addons/environments/RoomEnvironment.js");
+    const { MeshoptDecoder } =
+      await import("three/addons/libs/meshopt_decoder.module.js");
     const canvas = $("#gl"),
       scr = $("#scr"),
       phit = $("#phit"),
@@ -89,18 +91,9 @@
     };
 
     // ---------- the phone ----------
-    await new Promise((ok, no) => {
-      const s = document.createElement("script");
-      s.src = "assets/models/iphone17pro.js";
-      s.onload = ok;
-      s.onerror = no;
-      document.head.append(s);
-    });
-    const buf = await (await fetch(window.IPHONE_GLB)).arrayBuffer();
-    window.IPHONE_GLB = null;
-    const gltf = await new Promise((ok, no) =>
-      new GLTFLoader().parse(buf, "", ok, no),
-    );
+    const gltf = await new GLTFLoader()
+      .setMeshoptDecoder(MeshoptDecoder)
+      .loadAsync("assets/models/iphone17pro.glb");
     // the model ships in orange; refinish it in silver
     const silver = {
       "Anodized aluminum": [0xdfe1e4, 0.82, 0.34],
